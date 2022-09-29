@@ -1,4 +1,3 @@
-# Manual Install
 As there is no automated way to install this gallery, you will have to follow this guide. Download this project and move it into your website(s) folder. Usually under `/var/www/html/` on Linux. Unless specified, any commands todo with file creation should be done from the root of the gallery folder, for example `/var/www/html/gallery/`.
 
 ## Imagik
