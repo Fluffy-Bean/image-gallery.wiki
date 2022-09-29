@@ -40,13 +40,9 @@ http {
 Most important of them being `client_max_body_size`.
 
 # Database setup
-If you made it this far, congrats! We're not even close to done. Next you will need to setup your database. If you're running a separate server for databases, that'll also work.
+If you made it this far, congrats! We're not even close to done. Next you will need to setup your database. If you're running a separate server for databases, that'll also work[^1].
 
-## Note:
-If you run into errors with connecting to the database, you may need to install `php-mysqli`, on Ubuntu that command will be:
-```
-apt install php-mysqli
-```
+[^1]: If you run into errors with connecting to the database, you may need to install `php-mysqli`, on Ubuntu that command will be ```apt install php-mysqli```
 
 You first need to head over to `app/server/conn.php` and set the correct information, if you're using `localhost`, this should be the following details: 
 
