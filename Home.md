@@ -1,1 +1,1 @@
-Welcome to the image-gallery wiki!
+Welcome to the image-gallery wiki! Here you can find useful information on how to operate this gallery.
