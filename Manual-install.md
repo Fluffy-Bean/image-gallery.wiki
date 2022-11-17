@@ -12,6 +12,12 @@ Also install GD2 for image color extraction, else you may get errors:
 apt install php-gd
 ```
 
+# Curl
+Used to check for new versions of the gallery:
+```
+apt install php-curl
+```
+
 # PHP and Nginx
 This project also requires PHP 8.1 and was made with Ubuntu 22.04 LTS and Nginx in mind, so I recommend running this gallery on such. To install Nginx and PHP 8.1 extentions, use the following command:
 ```
@@ -52,11 +58,12 @@ systemctl status nginx
 ```
 
 # Database setup
-If you made it this far, congrats! We're not even close to done. Next you will need to setup your database. If you're running a separate server for databases, that'll also work[^1].
+If you made it this far, congrats! We're not even close to done. Next you will need to setup your database. If you're running a separate server for databases, that'll also work. If you run into errors with connecting to the database, you may need to install `php-mysqli`, on Ubuntu that command will be
+```
+apt install php-mysqli
+```
 
-[^1]: If you run into errors with connecting to the database, you may need to install `php-mysqli`, on Ubuntu that command will be ```apt install php-mysqli```
-
-You first need to head over to `app/server/conn.php` and set the correct information, if you're using `localhost`, this should be the following details: 
+You first need to head over to `app/conn.php` and set the correct information, if you're using `localhost`, this should be the following details: 
 
 * localhost
 * (username)
@@ -67,7 +74,7 @@ I recommend using a database name such as Gallery, but others should work just a
 
 I also recommend not using root for this and setting up a user specifically for this, but I will not go through the process of making a such user here.
 
-You will next need to setup the following 6 tables:
+You will next need to setup the following tables:
 
 ## Images
 ```
@@ -75,7 +82,7 @@ CREATE TABLE images (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     imagename VARCHAR(50) UNIQUE,
     alt TEXT,
-    tags VARCHAR(255),
+    tags TEXT,
     author VARCHAR(50),
     last_modified TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -98,9 +105,9 @@ CREATE TABLE users (
 ## Tokens
 ```
 CREATE TABLE tokens (
-    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    code VARCHAR(50) NOT NULL,
-    used BOOL,
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(16) NOT NULL,
+    used BOOLEAN NOT NULL DEFAULT FALSE,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 ```
@@ -110,7 +117,7 @@ CREATE TABLE tokens (
 CREATE TABLE logs (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     ipaddress VARCHAR(16) NOT NULL,
-    action VARCHAR(255),
+    action TEXT,
     time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
@@ -120,10 +127,10 @@ CREATE TABLE logs (
 CREATE TABLE bans (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     ipaddress VARCHAR(16) NOT NULL,
-    reason VARCHAR(255),
+    reason TEXT NOT NULL,
     time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     length VARCHAR(255) NOT NULL,
-    permanent BOOL NOT NULL
+    permanent BOOLEAN NOT NULL DEFAULT FALSE
 );
 ```
 
@@ -131,8 +138,8 @@ CREATE TABLE bans (
 ```
 CREATE TABLE groups (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    group_name VARCHAR(255),
-    image_list TEXT,
+    group_name VARCHAR(255) NOT NULL,
+    image_list TEXT NOT NULL,
     author VARCHAR(50),
     last_modified TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -141,7 +148,7 @@ CREATE TABLE groups (
 
 # Images
 ## Folders
-Since there is currently no automated install script for this gallery, you'll have to make your own folders to hold images in. To do that, go into the root directory of the gallery and type the following commands:
+Since there is currently no automated install script for this gallery, you'll have to make your own folders to hold images in. To do that, go into `usr` directory of the gallery and type the following commands:
 ```
 mkdir images
 mkdir images/thumbnails
